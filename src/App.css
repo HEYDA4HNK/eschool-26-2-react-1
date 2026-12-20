@@ -1,0 +1,370 @@
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #c2b5b5;
+}
+
+#root {
+    width: min(1440px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    gap:20px;
+    padding-bottom: 200px; /*Тк нет футера поставлю это здесь*/
+}
+
+input{
+    border-radius: 10px;
+}
+
+select{
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #ebffff;
+    border: 2px solid #c2b5b5;
+}
+
+
+.input-labled-data {
+    display: grid;
+    grid-row: 1fr 1fr;
+    gap: 5px;
+}
+
+.toogle-switch{
+    width: 2em;
+    height: 1em;
+    display: inline-block;
+    position: relative;
+}
+
+h1{
+    text-align: center;
+}
+
+.slider{
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #c2b5b5;
+    border-radius: 0.5em;
+}
+
+.slider:before{
+    position: absolute;
+    content: "";
+    height: 0.8em;
+    width: 0.8em;
+    left: 0.1em;
+    bottom: 0.1em;
+    border-radius: 1em;
+    background-color: white;
+    transition: 0.1s;
+}
+
+input:checked + .slider:before{
+    transform: translateX(0.9em);
+}
+
+input:checked + .slider{
+    background-color: #00e5ff;
+}
+
+input[type="checkbox"]{
+    display: none;
+}
+
+button{
+    background: #00e5ff;
+    border: none;
+    border-radius: 10px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 30px;
+    padding-right: 30px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+button:hover{
+    background: #25d3e6;
+}
+
+button:disabled{
+    background: #c2b5b5;
+    cursor:default;
+}
+
+button:not(:disabled):active{
+    background: #7bf2ff;
+    cursor:default;
+}
+
+/**
+Container styles START
+**/
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border: 2px solid #c2b5b5;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/**
+Container styles END
+**/
+
+/**
+Book Order styles START
+**/
+
+.book-order {
+    box-shadow: rgba(1, 1, 1, 0.5) 0 0 3px;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    width: 700px;
+}
+
+.book-card__list {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+    width: 98%;
+    background: #dfdfdf;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.book-card {
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width : 200px;
+    background: white;
+}
+
+.book-card h3 {
+    text-align: center;
+    height: 2em;
+}
+
+.book-card__qty-controller {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.book-card__qty-controller button {
+    padding: 0;
+    border-radius: 1em;
+    
+
+    
+    background: #00e5ff;
+    width: 2em;
+    height: 2em;
+}
+
+.book-settings{
+    border: 2px solid #c2b5b5;
+    border-radius: 10px;
+    padding: 10px;
+    width: 95%;
+    background: white;
+}
+
+.book-order__delivery-options{
+    border-radius: 1px;
+    padding: 10px;
+    background: white;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+#delivery-address{
+    grid-column: 1 / span 2;
+}
+
+.book-order__gift-section {
+    border-top: 2px solid #c2b5b5;
+    border-radius: 1px;
+    padding: 10px;
+    background: white;
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+}
+
+.book-order__summary {
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid #c2b5b5;
+    padding-left: 10px;
+}
+
+.book-order__result {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    grid-template-rows: auto auto;
+    padding: 10px;
+    gap: 30px;
+    width: 95%;
+}
+
+.book-order__result-controll {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.book-order__sent-result {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+}
+
+.book-order__buttons {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+/**
+Book Order styles END
+**/
+
+/**
+Input styles START
+**/
+
+.cards{
+    border: 2px solid #c2b5b5;
+    border-radius: 10px;
+    padding: 10px;
+    width: 700px;
+}
+
+.cards__input{
+    display: grid;
+    grid-template-columns: 5fr 1fr;
+    gap: 5px;
+}
+
+.card-list{
+    list-style: none;
+    padding: 0;
+    background-color: #c2b5b5;
+}
+
+.card-list li{
+    padding: 10px;
+    background-color: white;
+    border-top: 2px solid #c2b5b5;
+    
+}
+
+.card-list:last-child{
+    border-bottom: 2px solid #c2b5b5;
+}
+
+/**
+Input styles END
+**/
+
+/**
+Input styles START
+**/
+
+.timer{
+    border: 2px solid #c2b5b5;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.timer__controls{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.timer__time{
+    border: 2px solid #c2b5b5;
+    border-radius: 10px;
+    padding: 10px;
+    background: black;
+    color: white;
+}
+
+.timer__controls-back-forward{
+    display: flex;
+    gap: 10px;
+}
+
+/**
+Input styles END
+**/
+
+/**
+Quotes styles START
+**/
+
+.quotes{
+    border: 2px solid #c2b5b5;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 700px;
+}
+
+.quotes__controls{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.quote__card{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    border-top: 2px solid #c2b5b5;
+    padding-top: 10px;
+    gap: 10px;
+}
+
+.quote__concrete-quote{
+    grid-column: 1 / span 2;
+    grid-row: 2;
+}
+
+/**
+Quotes styles END
+**/
